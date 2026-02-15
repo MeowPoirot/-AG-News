@@ -138,7 +138,7 @@ for text in train_texts:
 
 vocab = {PAD_TOKEN: PAD_IDX, UNK_TOKEN: UNK_IDX}
 vocab_size = 2
-max_vocab_size = 50000  # увеличим до 50k для лучшего покрытия
+max_vocab_size = 50000
 for word, count in word_counter.most_common():
     if count >= 2 and vocab_size < max_vocab_size:
         vocab[word] = vocab_size
@@ -227,7 +227,7 @@ class ImprovedBiLSTM(nn.Module):
 
     def forward(self, x, mask):
         # x: (batch, seq_len)
-        # mask: (batch, seq_len) – True for real tokens
+        # mask: (batch, seq_len)
         emb = self.embedding(x)                # (batch, seq_len, embed_dim)
         emb = self.embed_dropout(emb)
 
@@ -286,7 +286,7 @@ class BiLSTMModule(pl.LightningModule):
     def configure_optimizers(self):
         optimizer = torch.optim.AdamW(self.parameters(), lr=self.lr, weight_decay=self.weight_decay)
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-            optimizer, mode='max', factor=0.5, patience=1   # verbose убран
+            optimizer, mode='max', factor=0.5, patience=1
         )
         return {
             "optimizer": optimizer,
